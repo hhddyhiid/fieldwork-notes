@@ -97,8 +97,9 @@ async function ensureWorker() {
 }
 
 function getJson(url) {
+  const lib = url.startsWith('https:') ? https : http;
   return new Promise((resolve) => {
-    const req = https.get(url, { headers: { 'User-Agent': 'curl/8.5.0' }, timeout: 15000 }, (res) => {
+    const req = lib.get(url, { headers: { 'User-Agent': 'curl/8.5.0' }, timeout: 15000 }, (res) => {
       let body = '';
       res.on('data', (c) => { body += c; });
       res.on('end', () => {
